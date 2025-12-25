@@ -9,9 +9,7 @@ public record BookApiDTO(Long id,
                          List<AuthorApiDTO> authors,
                          @JsonAlias("summaries")
                          List<String> plot,
-                         @JsonAlias("bookshelves")
-                         List<String> categories,
                          List<String> languages,
                          @JsonAlias("download_count")
-                         Double downloadCount) {
+                         Integer downloadCount) {
 }
