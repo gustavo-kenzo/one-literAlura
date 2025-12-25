@@ -2,7 +2,6 @@ package br.com.gustavokenzo.literAlura.infra.mapper;
 
 import br.com.gustavokenzo.literAlura.domain.model.Author;
 import br.com.gustavokenzo.literAlura.domain.model.Book;
-import br.com.gustavokenzo.literAlura.infra.dto.AuthorApiDTO;
 import br.com.gustavokenzo.literAlura.infra.dto.BookApiDTO;
 
 import java.util.List;

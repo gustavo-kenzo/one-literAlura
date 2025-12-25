@@ -11,7 +11,6 @@ import java.io.IOException;
 public class BookService {
     GutendexClient client = new GutendexClient();
     BookMapper bookMapper = new BookMapper();
-    AuthorMapper authorMapper = new AuthorMapper();
 
     public Book searchBook(String bookTitle) throws IOException {
         BookApiDTO bookApiDTO = client.search(bookTitle).results().get(0);

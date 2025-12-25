@@ -1,13 +1,20 @@
 package br.com.gustavokenzo.literAlura;
 
+import br.com.gustavokenzo.literAlura.application.Program;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class LiterAluraApplication {
+public class LiterAluraApplication implements CommandLineRunner {
 
 	public static void main(String[] args) {
 		SpringApplication.run(LiterAluraApplication.class, args);
 	}
 
+    @Override
+    public void run(String... args) throws Exception {
+        var program = new Program();
+        program.main();
+    }
 }
