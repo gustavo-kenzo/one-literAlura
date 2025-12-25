@@ -25,6 +25,7 @@ public class Program {
                     case 3 -> getAuthorsRegistered();
                     case 4 -> getAliveAuthorsByYear();
                     case 5 -> getBooksByLanguage();
+                    default -> System.out.println("Opção inválida!");
                     case 0 -> {
                         System.out.println("Saindo...");
                         sc.close();

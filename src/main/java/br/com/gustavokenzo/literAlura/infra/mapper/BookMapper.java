@@ -4,14 +4,12 @@ import br.com.gustavokenzo.literAlura.domain.model.Author;
 import br.com.gustavokenzo.literAlura.domain.model.Book;
 import br.com.gustavokenzo.literAlura.infra.dto.BookApiDTO;
 
-import java.util.List;
-import java.util.stream.Collectors;
-
 public class BookMapper implements Mapper<BookApiDTO, Book> {
+
+    AuthorMapper authorMapper = new AuthorMapper();
 
     @Override
     public Book toDomain(BookApiDTO dto) {
-
         if (dto.authors().isEmpty())
             throw new IllegalArgumentException("No registered authors");
         if (dto.plot().isEmpty())
@@ -19,12 +17,9 @@ public class BookMapper implements Mapper<BookApiDTO, Book> {
         if (dto.downloadCount() == null)
             throw new IllegalArgumentException("No downloads");
 
-        List<Author> authors = dto.authors().stream()
-                .map(a -> new Author(a.name(), a.birthYear(), a.deathYear()))
-                .collect(Collectors.toList());
-
+        Author author = authorMapper.toDomain(dto.authors().get(0));
         String plot = dto.plot().get(0);
 
-        return new Book(dto.title(), authors, plot, dto.languages(), dto.downloadCount());
+        return new Book(dto.id(), dto.title(), author, plot, dto.languages(), dto.downloadCount());
     }
 }

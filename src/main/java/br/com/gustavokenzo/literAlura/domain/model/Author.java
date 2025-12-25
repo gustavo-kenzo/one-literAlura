@@ -1,9 +1,22 @@
 package br.com.gustavokenzo.literAlura.domain.model;
 
+import jakarta.persistence.*;
+
+import java.util.List;
+
+@Entity
+@Table(name = "authors")
 public class Author {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(nullable = false, unique = true)
     private String name;
     private Integer birthYear;
     private Integer deathYear;
+
+    @OneToMany(mappedBy = "author", cascade = CascadeType.ALL)
+    private List<Book> books;
 
     public Author(String name, int birthYear, int deathYear) {
         this.name = name;
