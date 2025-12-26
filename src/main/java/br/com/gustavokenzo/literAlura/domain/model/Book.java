@@ -11,6 +11,7 @@ public class Book {
     private Long id;
     @Column(nullable = false)
     private String title;
+    @Column(columnDefinition = "TEXT")
     private String plot;
     @Column(nullable = false)
     private List<String> languages;
@@ -31,13 +32,16 @@ public class Book {
         this.downloadCount = downloadCount;
     }
 
-
     public String getTitle() {
         return title;
     }
 
     public Author getAuthor() {
         return author;
+    }
+
+    public void setAuthor(Author author) {
+        this.author = author;
     }
 
     public String getPlot() {
@@ -54,12 +58,13 @@ public class Book {
 
     @Override
     public String toString() {
-        return "Book{" +
-                "title='" + title + '\'' +
-                ", authors=" + author +
-                ", plot='" + plot + '\'' +
-                ", languages=" + languages +
-                ", downloadCount=" + downloadCount +
-                '}';
+        return """
+                -------- LIVRO --------
+                Título: %s
+                Autor: %s
+                Idioma: %s
+                Número de downloads: %d
+                -----------------------
+                """.formatted(title, author.getName(), String.join(", ",languages), downloadCount);
     }
 }

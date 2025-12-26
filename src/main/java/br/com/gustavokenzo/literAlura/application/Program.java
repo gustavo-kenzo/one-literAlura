@@ -1,9 +1,19 @@
 package br.com.gustavokenzo.literAlura.application;
 
+import br.com.gustavokenzo.literAlura.service.BookService;
+
+import java.io.IOException;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Program {
+
     private final Scanner sc = new Scanner(System.in);
+    private BookService service;
+
+    public Program(BookService service) {
+        this.service = service;
+    }
 
     public void main() {
         while (true) {
@@ -18,6 +28,7 @@ public class Program {
             System.out.print("\nEscolha uma opção: ");
             try {
                 int choice = sc.nextInt();
+                sc.nextLine();
 
                 switch (choice) {
                     case 1 -> searchBooksByTitle();
@@ -32,10 +43,15 @@ public class Program {
                         return;
                     }
                 }
-            } catch (IllegalArgumentException e) {
+            }catch (InputMismatchException e){
+                System.out.println("Entrada inválida!\n");
+            }
+            catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage() + "\n");
             } catch (IllegalStateException e) {
                 System.out.println(e.getMessage() + "\n");
+            } catch (IOException e) {
+                System.out.println(e.getMessage()+"\n");
             } catch (RuntimeException e) {
                 System.out.println("Erro inesperado: " + e.getMessage() + "\n");
             }
@@ -43,7 +59,10 @@ public class Program {
         }
     }
 
-    private void searchBooksByTitle() {
+    private void searchBooksByTitle() throws IOException {
+        System.out.println("Insira o nome do livro que você deseja procurar: ");
+        String bookName = sc.nextLine();
+        System.out.println(service.searchBookByTitle(bookName));
     }
 
     private void getBooksRegistered() {

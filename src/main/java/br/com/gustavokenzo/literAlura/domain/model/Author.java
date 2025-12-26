@@ -18,10 +18,18 @@ public class Author {
     @OneToMany(mappedBy = "author", cascade = CascadeType.ALL)
     private List<Book> books;
 
+    public Author() {
+    }
+
     public Author(String name, int birthYear, int deathYear) {
         this.name = name;
         this.birthYear = birthYear;
         this.deathYear = deathYear;
+    }
+
+    public void setBooks(List<Book> books) {
+        books.stream().forEach(b -> b.setAuthor(this));
+        this.books = books;
     }
 
     public String getName() {
