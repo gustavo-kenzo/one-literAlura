@@ -31,7 +31,7 @@ public class Program {
                 sc.nextLine();
 
                 switch (choice) {
-                    case 1 -> searchBooksByTitle();
+                    case 1 -> searchBookByTitle();
                     case 2 -> getBooksRegistered();
                     case 3 -> getAuthorsRegistered();
                     case 4 -> getAliveAuthorsByYear();
@@ -43,29 +43,29 @@ public class Program {
                         return;
                     }
                 }
-            }catch (InputMismatchException e){
+            } catch (InputMismatchException e) {
                 System.out.println("Entrada inválida!\n");
-            }
-            catch (IllegalArgumentException e) {
+                sc.nextLine();
+            } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage() + "\n");
             } catch (IllegalStateException e) {
                 System.out.println(e.getMessage() + "\n");
             } catch (IOException e) {
-                System.out.println(e.getMessage()+"\n");
+                System.out.println(e.getMessage() + "\n");
             } catch (RuntimeException e) {
                 System.out.println("Erro inesperado: " + e.getMessage() + "\n");
             }
-
         }
     }
 
-    private void searchBooksByTitle() throws IOException {
+    private void searchBookByTitle() throws IOException {
         System.out.println("Insira o nome do livro que você deseja procurar: ");
         String bookName = sc.nextLine();
         System.out.println(service.searchBookByTitle(bookName));
     }
 
     private void getBooksRegistered() {
+        service.getBooksRegistered().forEach(System.out::println);
     }
 
     private void getAuthorsRegistered() {

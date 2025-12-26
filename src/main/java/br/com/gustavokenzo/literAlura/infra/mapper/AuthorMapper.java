@@ -7,6 +7,6 @@ public class AuthorMapper implements Mapper<AuthorApiDTO, Author> {
 
     @Override
     public Author toDomain(AuthorApiDTO dto) {
-        return new Author(dto.name(),dto.birthYear(),dto.deathYear());
+        return new Author(dto.name(), dto.birthYear(), dto.deathYear());
     }
 }

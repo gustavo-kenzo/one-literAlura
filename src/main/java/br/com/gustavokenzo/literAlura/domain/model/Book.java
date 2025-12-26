@@ -65,6 +65,6 @@ public class Book {
                 Idioma: %s
                 Número de downloads: %d
                 -----------------------
-                """.formatted(title, author.getName(), String.join(", ",languages), downloadCount);
+                """.formatted(title, author.getName(), String.join(", ", languages), downloadCount);
     }
 }

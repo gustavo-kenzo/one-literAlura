@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
+import java.util.List;
 
 @Service
 public class BookService {
@@ -37,4 +38,7 @@ public class BookService {
         return book;
     }
 
+    public List<Book> getBooksRegistered() {
+        return bookRepository.findAll();
+    }
 }
