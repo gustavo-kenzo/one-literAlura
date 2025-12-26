@@ -69,6 +69,7 @@ public class Program {
     }
 
     private void getAuthorsRegistered() {
+        service.getAuthorsRegistered().forEach(System.out::println);
     }
 
     private void getAliveAuthorsByYear() {

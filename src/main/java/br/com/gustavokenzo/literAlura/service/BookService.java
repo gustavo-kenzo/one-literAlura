@@ -8,6 +8,7 @@ import br.com.gustavokenzo.literAlura.infra.dto.GutendexApiDTO;
 import br.com.gustavokenzo.literAlura.infra.mapper.BookMapper;
 import br.com.gustavokenzo.literAlura.repository.AuthorRepository;
 import br.com.gustavokenzo.literAlura.repository.BookRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -40,5 +41,9 @@ public class BookService {
 
     public List<Book> getBooksRegistered() {
         return bookRepository.findAll();
+    }
+
+    public List<Author> getAuthorsRegistered() {
+        return authorRepository.findAuthorsWithBooks();
     }
 }
