@@ -46,4 +46,12 @@ public class BookService {
     public List<Author> getAuthorsRegistered() {
         return authorRepository.findAuthorsWithBooks();
     }
+
+    public List<Author> getAliveAuthorsByYear(Integer year) {
+        return authorRepository.findAuthorsByYear(year);
+    }
+
+    public List<Book> getBooksByLanguage(String language) {
+        return bookRepository.findBooksByLanguage(language);
+    }
 }

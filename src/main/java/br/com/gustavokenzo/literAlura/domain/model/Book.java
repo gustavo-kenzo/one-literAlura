@@ -13,8 +13,15 @@ public class Book {
     private String title;
     @Column(columnDefinition = "TEXT")
     private String plot;
-    @Column(nullable = false)
+
+    @ElementCollection(fetch = FetchType.LAZY)
+    @CollectionTable(
+            name = "book_languages",
+            joinColumns = @JoinColumn(name = "book_id")
+    )
+    @Column(name = "language", nullable = false)
     private List<String> languages;
+
     private Integer downloadCount;
 
     @ManyToOne

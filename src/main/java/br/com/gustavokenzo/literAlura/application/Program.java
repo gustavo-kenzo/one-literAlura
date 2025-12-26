@@ -1,9 +1,11 @@
 package br.com.gustavokenzo.literAlura.application;
 
+import br.com.gustavokenzo.literAlura.domain.model.Book;
 import br.com.gustavokenzo.literAlura.service.BookService;
 
 import java.io.IOException;
 import java.util.InputMismatchException;
+import java.util.List;
 import java.util.Scanner;
 
 public class Program {
@@ -59,7 +61,7 @@ public class Program {
     }
 
     private void searchBookByTitle() throws IOException {
-        System.out.println("Insira o nome do livro que você deseja procurar: ");
+        System.out.print("Insira o nome do livro que você deseja procurar: ");
         String bookName = sc.nextLine();
         System.out.println(service.searchBookByTitle(bookName));
     }
@@ -73,8 +75,25 @@ public class Program {
     }
 
     private void getAliveAuthorsByYear() {
+        System.out.print("Insira o ano que deseja pesquisar: ");
+        int year = sc.nextInt();
+        sc.nextLine();
+        service.getAliveAuthorsByYear(year).forEach(System.out::println);
     }
 
     private void getBooksByLanguage() {
+        System.out.println("Insira o idioma para realizar a busca: ");
+        System.out.println("""
+                EXEMPLOS:
+                en - inglês
+                es - espanhol
+                pt - português
+                fr - francês
+                """);
+        String language = sc.nextLine();
+        List<Book> books = service.getBooksByLanguage(language);
+        if (books.isEmpty())
+            System.out.println("Não existem livros nesse idioma no banco de dados");
+        books.forEach(System.out::println);
     }
 }

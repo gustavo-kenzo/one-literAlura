@@ -12,4 +12,7 @@ public interface AuthorRepository extends JpaRepository<Author, Long> {
 
     @Query("SELECT DISTINCT a FROM Author a LEFT JOIN FETCH a.books")
     List<Author> findAuthorsWithBooks();
+
+    @Query("SELECT DISTINCT a FROM Author a LEFT JOIN FETCH a.books WHERE :year BETWEEN a.birthYear AND a.deathYear")
+    List<Author> findAuthorsByYear(Integer year);
 }
